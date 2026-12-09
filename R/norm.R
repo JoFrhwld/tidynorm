@@ -231,7 +231,7 @@ norm_generic <- function(
           !(!!exclusion)
         ) |>
         dplyr::summarise(
-          .by = c(!!norm_grouping, !!agg_grouping),
+          .by = c(!!norm_grouping, !!agg_grouping,!!sym(".formant_num")),
           .formant = .agg_fun(!!sym(".formant")),
         ) |>
         dplyr::summarise(
